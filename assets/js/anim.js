@@ -278,4 +278,87 @@
       label(ctx, small ? 'Radio link' : 'Radio link · timing and state', x0 + 26, ry + 22, 'rgba(98,184,242,.8)', 'left', fs);
     });
   });
+  /* ---------- 3. Blended backgrounds (full-bleed, no labels) ---------- */
+  function bg(canvas, draw) {
+    var ctx = canvas.getContext('2d'), W = 0, H = 0, visible = false, raf, t0 = performance.now(), state = {};
+    function fit() {
+      var r = canvas.parentNode.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); state = {};
+    }
+    function frame(now) {
+      ctx.clearRect(0, 0, W, H); draw((now - t0) / 1000, ctx, W, H, state);
+      if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+    }
+    fit();
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { fit(); if (reduce) { ctx.clearRect(0, 0, W, H); draw(6, ctx, W, H, state); } }, 150); });
+    if (reduce) { draw(6, ctx, W, H, state); return; }
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting; cancelAnimationFrame(raf);
+      if (visible) raf = requestAnimationFrame(frame);
+    }).observe(canvas.parentNode);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && visible) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } });
+  }
+
+  // Hero: heat flowing into cold. Long soft streams, gold on the left turning blue on the right.
+  var flow = document.querySelector('canvas.bg-flow');
+  if (flow) bg(flow, function (t, ctx, W, H, st) {
+    if (!st.lines) {
+      var n = W < 700 ? 22 : 44; st.lines = [];
+      for (var i = 0; i < n; i++) {
+        var u = i / (n - 1);
+        st.lines.push({
+          y: H * (0.22 + 0.72 * Math.pow(u, 0.85)), a: 14 + 46 * Math.random(),
+          k: 0.0026 + 0.0034 * Math.random(), w: 0.18 + 0.32 * Math.random(),
+          ph: Math.random() * 6.28, k2: 0.007 + 0.006 * Math.random(), w2: 0.3 + 0.4 * Math.random(),
+          al: 0.05 + 0.13 * Math.random(), sp: 40 + 70 * Math.random(), off: Math.random() * W
+        });
+      }
+      var g = ctx.createLinearGradient(0, 0, W, 0);
+      g.addColorStop(0, GOLD); g.addColorStop(0.45, GREEN); g.addColorStop(1, BLUE); st.grad = g;
+    }
+    function yAt(L, x) { return L.y + L.a * Math.sin(x * L.k + t * L.w + L.ph) + L.a * 0.45 * Math.sin(x * L.k2 - t * L.w2); }
+    ctx.lineWidth = 1.2; ctx.strokeStyle = st.grad;
+    st.lines.forEach(function (L) {
+      ctx.globalAlpha = L.al; ctx.beginPath();
+      for (var x = -20; x <= W + 20; x += 14) { var y = yAt(L, x); if (x === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    st.lines.forEach(function (L, i) {
+      for (var j = 0; j < 2; j++) {
+        var x = (L.off + j * W / 2 + t * L.sp) % (W + 80) - 40, y = yAt(L, x), u = Math.max(0, Math.min(1, x / W));
+        var col = u < 0.45 ? mix(GOLD, GREEN, u / 0.45) : mix(GREEN, BLUE, (u - 0.45) / 0.55);
+        ctx.fillStyle = rgba(col, 0.16); ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill();
+        ctx.fillStyle = rgba(col, 0.85); ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 7); ctx.fill();
+      }
+    });
+  });
+
+  // Call-to-action band: a twisted beam of light running across the whole band.
+  var helix = document.querySelector('canvas.bg-helix');
+  if (helix) bg(helix, function (t, ctx, W, H) {
+    var cy = H * (W < 700 ? 0.9 : 0.6), A = Math.min(70, H * (W < 700 ? 0.07 : 0.16)), k = W < 700 ? 0.03 : 0.018, cols = [GREEN, BLUE, '#b9f6ca'];
+    function turb(x) { var c = W * 0.68, d = Math.abs(x - c) / (W * 0.12); return d > 1 ? 0 : (1 - d) * (1 - d); }
+    for (var pass = 0; pass < 2; pass++) {
+      for (var s = 0; s < 3; s++) {
+        var off = s * 2.094;
+        for (var x = 0; x < W; x += 3) {
+          var tb = turb(x), th = x * k - t * 1.6 + off + tb * 1.8 * Math.sin(x * 0.03 + t * 1.7 + s);
+          var front = Math.cos(th) > 0; if ((pass === 0) === front) continue;
+          var y = cy + A * Math.sin(th) + tb * 14 * Math.sin(x * 0.05 - t * 2 + s);
+          var col = tb > 0.05 ? mix(cols[s], GOLD, tb * 0.7) : cols[s];
+          ctx.fillStyle = rgba(col, front ? 0.42 : 0.13); ctx.beginPath(); ctx.arc(x, y, front ? 1.7 : 1.2, 0, 7); ctx.fill();
+        }
+      }
+    }
+    for (var p = 0; p < 10; p++) {
+      var px = (t * 120 + p * W / 10) % W, py = cy + turb(px) * 16 * Math.sin(px * 0.05 + t);
+      ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.arc(px, py, 9, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(px, py, 2, 0, 7); ctx.fill();
+    }
+  });
+
 })();
