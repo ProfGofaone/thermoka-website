@@ -751,3 +751,32 @@ body.menu-open .site-header.scrolled {
   .hero-home canvas.bg-flow { opacity: .6; }
   .cta-band canvas.bg-helix { -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
 }
+
+/* ==========================================================
+   Removing the common "made by Claude" tells, keeping the look:
+   no lines beside labels, no outlined dot pills, a lighter hero.
+   ========================================================== */
+.label { gap: 0; }
+.label::before, .label.on-dark::before { display: none; }
+.clock-panel::before { display: none; }
+
+/* status labels as plain coloured text, not outlined pills with dots */
+.pill, .pill.amber, .pill.blue { background: none; border: 0; border-radius: 0; padding: 0; font-size: .8rem; font-weight: 700; letter-spacing: .12em; }
+.pill::before { display: none; }
+
+/* founder skills as plain text */
+.tags { gap: 0; }
+.tags li { background: none; border: 0; border-radius: 0; padding: 0; font-size: .95rem; color: var(--muted); }
+.tags li:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--faint); }
+
+/* no rule above the "Target" text on contact cards */
+.partner .target { border-top: 0; padding-top: 1rem; }
+
+/* milestones without the vertical line and dots */
+.timeline::before, .timeline li::before { display: none; }
+.timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; }
+.timeline li, .timeline li:nth-child(even) { width: auto; margin: 0; padding: 0; text-align: left; }
+@media (max-width: 720px) { .timeline { grid-template-columns: 1fr; gap: 36px; } }
+
+/* home hero: headline, one paragraph, two buttons, the clock */
+.hero-home .hero-grid { margin-top: 2.2rem; }
