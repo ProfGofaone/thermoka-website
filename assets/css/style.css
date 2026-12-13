@@ -741,3 +741,62 @@ body.menu-open .site-header.scrolled {
   .nav { gap: 0; justify-content: flex-start; padding-top: 120px; }
   .nav .nav-cta { margin-top: 2rem; }
 }
+
+/* ==========================================================
+   Dec 2026 refinements: one accent colour, no grid paper,
+   plain credential line, concept renders.
+   ========================================================== */
+:root {
+  --amber: var(--green); --amber-bright: var(--green-bright); --amber-soft: var(--green-soft);
+  --blue: var(--green); --blue-bright: var(--green-bright); --blue-soft: var(--green-soft);
+}
+.hero {
+  background: radial-gradient(1100px 700px at 85% 100%, rgba(46, 213, 115, .14), transparent 60%),
+              linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 100%);
+}
+.hero::before { display: none; }
+.innovation.blue::before { background: var(--green); }
+
+/* credentials as a plain line, not checkmark pills */
+.chips { gap: 0; }
+.chips li { border: 0; border-radius: 0; padding: 0; background: none; font-weight: 500; color: rgba(255,255,255,.82); }
+.chips li + li::before { content: "·"; margin: 0 14px; color: rgba(255,255,255,.4); }
+
+/* status labels without the coloured dot */
+.pill::before { display: none; }
+
+/* problem cards: number only, no icon tile */
+.card h3 { margin-top: 0; padding-right: 3.4rem; }
+
+/* full-width render after the hero */
+.showcase { position: relative; background: #1a1c19; overflow: hidden; scroll-margin-top: 80px; }
+.showcase img { display: block; width: 100%; height: auto; max-height: 92vh; object-fit: cover; object-position: center 45%; }
+.showcase::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(15,36,25,.85), rgba(15,36,25,0)); pointer-events: none; }
+.showcase-cap { position: absolute; left: 0; right: 0; bottom: clamp(22px, 4vw, 48px); z-index: 2; color: #fff; }
+.showcase-cap p { margin: 12px 0 0; max-width: 40ch; color: rgba(255,255,255,.88); font-size: 1.05rem; }
+@media (max-width: 760px) {
+  .showcase img { aspect-ratio: 4 / 3.4; object-position: 86% center; }
+  .showcase::after { height: 70%; }
+  .showcase-cap p { font-size: .95rem; }
+}
+
+/* render gallery on the innovations page */
+.gallery { grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; margin-top: 8px; }
+.gallery figure { margin: 0; }
+.gallery figure:first-child { grid-row: span 2; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line); background: #fff; display: block; }
+.gallery figure:first-child img { object-fit: contain; }
+.gallery figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+.gallery figure:not(:first-child) img { aspect-ratio: 16 / 9; height: auto; }
+.gallery-note { grid-column: 1 / -1; font-size: .85rem; color: var(--muted); margin: 0; }
+@media (max-width: 760px) {
+  .gallery { grid-template-columns: 1fr; }
+  .gallery figure:first-child { grid-row: auto; }
+}
+.cta-band::before { display: none; }
+body { background-image: none; background-color: var(--bg); }
+.chips { gap: 6px 22px; }
+.chips li + li::before { content: none; }
+.gallery { align-items: start; }
+.gallery figure:first-child img { height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+.gallery figure:first-child { grid-row: span 2; }
