@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/arimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,10 +43,10 @@
   <main id="main">
     <section id="top" class="hero hero-home">
       <div class="container">
-        <span class="label on-dark reveal">Thermoka Green Energy (Pty) Ltd</span>
-        <h1 class="reveal d1">Engineering Energy<br><span class="accent">Sovereignty</span><br>For Africa<span class="dot">.</span></h1>
         <div class="hero-grid">
           <div>
+            <span class="label on-dark reveal">Thermoka Green Energy (Pty) Ltd</span>
+            <h1 class="reveal d1">Engineering Energy <span class="accent">Sovereignty</span> For Africa<span class="dot">.</span></h1>
             <p class="hero-lead reveal d2">Three innovations from the Northern Cape: last-mile vaccine cold storage that runs on the sun, industrial heat recovery, and optical communications that survive the atmosphere.</p>
             <ul class="chips reveal d2">
               <li>TIA GIP Funded</li>
@@ -58,22 +58,31 @@
               <a class="btn btn-ghost" href="/contact">Partner With Us</a>
             </div>
           </div>
-        <div class="clock-panel reveal d2" aria-label="Live local time in Pampierstad, South Africa">
-          <div class="clock-k"><span class="live-dot" aria-hidden="true"></span>Live · Pampierstad, Northern Cape</div>
-          <div class="clock-big" data-clock="big">--:--<span class="sec">--</span></div>
-          <div class="clock-meta"><span data-clock="date">&nbsp;</span><span class="tz">SAST · UTC+2</span></div>
+        <div class="hero-visual">
+          <figure class="render-card tilt" data-depth="1">
+            <img src="assets/img/render-hero-1200.jpg" srcset="assets/img/render-hero-1200.jpg 1200w, assets/img/render-hero.jpg 2400w" sizes="(min-width: 960px) 40vw, 92vw" width="1200" height="675" alt="Concept render of the Thermoka 2.2 chest refrigerator in a rural clinic room" fetchpriority="high" decoding="async">
+            <figcaption>Thermoka 2.2 &middot; concept render</figcaption>
+          </figure>
+          <div class="clock-panel" aria-label="Live local time in Pampierstad, South Africa">
+            <div class="clock-k"><span class="live-dot" aria-hidden="true"></span>Live · Pampierstad, Northern Cape</div>
+            <div class="clock-big" data-clock="big">--:--<span class="sec">--</span></div>
+            <div class="clock-meta"><span data-clock="date">&nbsp;</span><span class="tz">SAST · UTC+2</span></div>
+          </div>
         </div>
         </div>
       </div>
-      <a class="scroll-cue" href="#showcase" aria-label="Scroll down">Scroll <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a class="scroll-cue" href="#proof" aria-label="Scroll down">Scroll <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
     </section>
 
 
-    <section id="showcase" class="showcase" aria-label="Thermoka 2.2 concept render">
-      <img src="assets/img/render-hero-1200.jpg" srcset="assets/img/render-hero-1200.jpg 1200w, assets/img/render-hero.jpg 2400w" sizes="100vw" alt="Concept render of the Thermoka 2.2 chest refrigerator in a rural clinic room" loading="lazy" decoding="async">
-      <div class="container showcase-cap">
-        <span class="label on-dark">Thermoka 2.2 · Concept render</span>
-        <p>A top-opening chest cabinet, so the cold, dense air stays inside when the lid is lifted.</p>
+    <section id="proof" class="stats" aria-label="Funding and design targets">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat"><span class="v">R260&nbsp;000</span><span class="k">Technology Innovation Agency, Grassroots Innovation Programme</span></div>
+          <div class="stat"><span class="v">$5&nbsp;000</span><span class="k">BeGreen Africa seed award, both tranches received</span></div>
+          <div class="stat heat"><span class="v">0</span><span class="k">Compressors. The cooling cycle runs on solar heat</span></div>
+          <div class="stat cold"><span class="v">2&ndash;8&nbsp;&deg;C</span><span class="k">Vaccine range, about 100&nbsp;L of storage</span></div>
+        </div>
       </div>
     </section>
 
@@ -99,6 +108,26 @@
             <h3>Communications Barrier</h3>
             <p>Twisted-light (OAM) beams can carry many channels at once, but atmospheric turbulence scrambles them within about a kilometre. We call it the Wits Bottleneck, and it has kept the idea in the laboratory.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section how" aria-labelledby="how-title">
+      <div class="container how-grid">
+        <figure class="how-visual tilt" data-depth="0.6">
+          <img src="assets/img/render-cutaway-1200.jpg" width="1200" height="900" alt="Cutaway illustration of the Thermoka 2.2 cabinet showing the hot store, absorption cycle, cold store and vaccine baskets" loading="lazy" decoding="async">
+          <figcaption>Concept cutaway. The first prototype is being built.</figcaption>
+        </figure>
+        <div>
+          <span class="label reveal">How It Works</span>
+          <h2 id="how-title" class="display reveal d1">How Thermoka 2.2<br><span class="accent-green">Makes Cold From Heat.</span></h2>
+          <ol class="cycle">
+            <li class="heat"><span class="n">01</span><div><strong>Solar Collector</strong><span>Heats water on the clinic roof, inside a steel cage.</span></div></li>
+            <li class="heat"><span class="n">02</span><div><strong>Hot PCM Store</strong><span>Banks that heat for the night and cloudy days.</span></div></li>
+            <li class="mid"><span class="n">03</span><div><strong>Absorption Cycle</strong><span>Lithium bromide and water turn heat into cooling. No compressor.</span></div></li>
+            <li class="cold"><span class="n">04</span><div><strong>Cold PCM Store</strong><span>Holds the cold between charges.</span></div></li>
+            <li class="cold"><span class="n">05</span><div><strong>Vaccine Chamber</strong><span>Held between 2&nbsp;&deg;C and 8&nbsp;&deg;C.</span></div></li>
+          </ol>
         </div>
       </div>
     </section>
@@ -165,6 +194,9 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=5"></script>
+  <script src="assets/js/main.js?v=6"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/motion.js?v=6" defer></script>
 </body>
 </html>
