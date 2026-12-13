@@ -9,13 +9,10 @@ It is a plain HTML/CSS site with no build step, so it can be hosted for free on 
 | File | Page |
 |---|---|
 | `index.html` | Home |
-| `innovations.html` | Thermoka 2.2, Hybrid Energy Recovery System, SPECTRA-SYNC |
-| `milestones.html` | Funding, partners and progress |
-| `founder.html` | Founder |
+| `thermoka.html` | The Thermoka Cooler: how it works, features, design targets, roadmap |
+| `about.html` | About the company, support and milestones |
 | `contact.html` | Contact |
 | `404.html` | "Page not found" |
-
-`about.html` and `thermoka.html` only redirect old links to the new pages. Concept renders are in `assets/img/render-*.jpg`.
 
 Shared styles are in `assets/css/style.css`, and the logo files are in `assets/img/`.
 
