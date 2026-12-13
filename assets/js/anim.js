@@ -303,8 +303,7 @@
   }
 
   // Hero: heat flowing into cold. Long soft streams, gold on the left turning blue on the right.
-  var flow = document.querySelector('canvas.bg-flow');
-  if (flow) bg(flow, function (t, ctx, W, H, st) {
+  document.querySelectorAll('canvas.bg-flow').forEach(function (flow) { bg(flow, function (t, ctx, W, H, st) {
     if (!st.lines) {
       var n = W < 700 ? 22 : 44; st.lines = [];
       for (var i = 0; i < n; i++) {
@@ -335,13 +334,12 @@
         ctx.fillStyle = rgba(col, 0.85); ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 7); ctx.fill();
       }
     });
-  });
+  }); });
 
   // Call-to-action band: a twisted beam of light running across the whole band.
-  var helix = document.querySelector('canvas.bg-helix');
-  if (helix) bg(helix, function (t, ctx, W, H) {
-    var cy = H * (W < 700 ? 0.9 : 0.6), A = Math.min(70, H * (W < 700 ? 0.07 : 0.16)), k = W < 700 ? 0.03 : 0.018, cols = [GREEN, BLUE, '#b9f6ca'];
-    function turb(x) { var c = W * 0.68, d = Math.abs(x - c) / (W * 0.12); return d > 1 ? 0 : (1 - d) * (1 - d); }
+  document.querySelectorAll('canvas.bg-helix').forEach(function (helix) { var band = helix.getAttribute('data-variant') === 'band'; bg(helix, function (t, ctx, W, H) {
+    var cy = band ? H * (W < 700 ? 0.82 : 0.5) : H * (W < 700 ? 0.9 : 0.6), A = band ? Math.min(110, H * (W < 700 ? 0.08 : 0.17)) : Math.min(70, H * (W < 700 ? 0.07 : 0.16)), k = W < 700 ? 0.03 : 0.018, cols = [GREEN, BLUE, '#b9f6ca'];
+    function turb(x) { var c = band ? W * 0.32 : W * 0.68, d = Math.abs(x - c) / (W * 0.12); return d > 1 ? 0 : (1 - d) * (1 - d); }
     for (var pass = 0; pass < 2; pass++) {
       for (var s = 0; s < 3; s++) {
         var off = s * 2.094;
@@ -359,6 +357,22 @@
       ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.arc(px, py, 9, 0, 7); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(px, py, 2, 0, 7); ctx.fill();
     }
-  });
+  }); });
+
+  // Hybrid energy recovery: heat rising from a stack, splitting into power (green) and cooling (blue).
+  document.querySelectorAll('canvas.bg-heat').forEach(function (cv) { bg(cv, function (t, ctx, W, H, st) {
+    var small = W < 700, sx = small ? W * 0.5 : W * 0.74, turnY = H * (small ? 0.62 : 0.6);
+    if (!st.p) { st.p = []; var n = small ? 60 : 120; for (var i = 0; i < n; i++) st.p.push({ o: Math.random(), dx: (Math.random() - 0.5) * (small ? 60 : 90), sp: 0.05 + Math.random() * 0.05, kind: Math.random() < 0.5 ? 0 : 1, w: Math.random() * 6.28 }); }
+    // faint stack outline
+    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(sx - 40, H); ctx.lineTo(sx - 26, H * 0.8); ctx.lineTo(sx + 26, H * 0.8); ctx.lineTo(sx + 40, H); ctx.stroke();
+    st.p.forEach(function (p) {
+      var u = (p.o + t * p.sp) % 1, x, y, col, a;
+      if (u < 0.5) { var k = u / 0.5; y = H * 0.82 - (H * 0.82 - turnY) * k; x = sx + p.dx * k + Math.sin(t * 2 + p.w + k * 6) * 8; col = GOLD; a = 0.15 + 0.6 * k; }
+      else { var m = (u - 0.5) / 0.5, lane = (p.kind ? 1 : -1) * (14 + Math.abs(p.dx) * 0.4); x = sx + p.dx * (1 - m) + (W - sx + 40) * m; y = turnY + lane * Math.min(1, m * 3); col = mix(GOLD, p.kind ? BLUE : GREEN, Math.min(1, m * 2)); a = 0.8 * (1 - m * 0.6); }
+      ctx.fillStyle = rgba(col, a * 0.18); ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill();
+      ctx.fillStyle = rgba(col, a); ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 7); ctx.fill();
+    });
+  }); });
 
 })();

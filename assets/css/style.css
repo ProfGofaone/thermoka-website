@@ -780,3 +780,37 @@ body.menu-open .site-header.scrolled {
 
 /* home hero: headline, one paragraph, two buttons, the clock */
 .hero-home .hero-grid { margin-top: 2.2rem; }
+
+/* ==========================================================
+   Full-width innovation bands with background motion
+   ========================================================== */
+.band { position: relative; min-height: 78vh; display: flex; align-items: center; overflow: hidden; color: #fff; }
+.band canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 0; }
+.band-thermoka { background: radial-gradient(900px 600px at 80% 70%, rgba(46,213,115,.12), transparent 60%), linear-gradient(160deg, #0e2318 0%, #133022 100%); }
+.band-spectra { background: radial-gradient(900px 600px at 25% 50%, rgba(98,184,242,.10), transparent 60%), #071610; }
+.band-hybrid { background: radial-gradient(900px 600px at 65% 90%, rgba(242,169,59,.12), transparent 60%), linear-gradient(200deg, #10251a 0%, #0a1a12 100%); }
+.band-thermoka canvas { -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.5) 40%, #000 75%); mask-image: linear-gradient(100deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.5) 40%, #000 75%); }
+.band-spectra canvas { -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 50%, rgba(0,0,0,.25) 80%, transparent 100%); mask-image: linear-gradient(90deg, #000 0%, #000 50%, rgba(0,0,0,.25) 80%, transparent 100%); }
+.band-inner { position: relative; z-index: 1; padding-top: clamp(90px, 12vw, 150px); padding-bottom: clamp(90px, 12vw, 150px); }
+.band-inner > * { max-width: 34rem; }
+.band-inner.right > * { margin-left: auto; }
+.band-k { display: block; font-size: .82rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 1.1rem; }
+.band-title { font-family: var(--font-clock); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; font-size: clamp(3.6rem, 9vw, 8rem); line-height: .9; color: #fff; margin: 0 0 1.4rem; max-width: none; }
+.band-lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.6; color: rgba(255,255,255,.82); margin: 0 0 2rem; }
+.band-link { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; text-decoration: none; padding-bottom: 4px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .3s ease; }
+.band-link:hover { background-size: 100% 1.5px; }
+.band-link svg { width: 18px; height: 18px; transition: transform .25s ease; }
+.band-link:hover svg { transform: translateX(4px); }
+.band-hybrid .band-k, .band-thermoka .band-k { color: rgba(255,255,255,.6); }
+@media (max-width: 720px) {
+  .band { min-height: 0; align-items: flex-start; }
+  .band-inner { padding-top: 72px; padding-bottom: 230px; }
+  .band-inner.right > * { margin-left: 0; }
+  .band-spectra canvas, .band-thermoka canvas { -webkit-mask-image: linear-gradient(180deg, transparent 30%, #000 70%); mask-image: linear-gradient(180deg, transparent 30%, #000 70%); }
+}
+/* home section headings in sentence case read less templated */
+#problem .display, .cta-band .display { text-transform: none; }
+.band-inner.right { display: grid; grid-template-columns: minmax(0, 34rem); justify-content: end; }
+.band-inner.right > * { margin-left: 0; }
+.band-inner.right .band-link { justify-self: start; }
+@media (max-width: 720px) { .band-inner.right { justify-content: start; } }

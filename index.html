@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/arimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,21 +66,21 @@
       <div class="container">
         <div class="section-head">
           <span class="label reveal">The Problem We Solve</span>
-          <h2 id="problems-title" class="display reveal d1">Three Problems.<br><span class="accent-green">One Vision.</span></h2>
+          <h2 id="problems-title" class="display reveal d1">Where today's<br><span class="accent-green">infrastructure fails.</span></h2>
         </div>
         <div class="grid-3">
           <div class="card reveal">
-            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></span><span class="card-num">01</span>
+            <span class="card-num">01</span>
             <h3>Vaccine Cold Chain</h3>
             <p>Vaccines must stay between 2&nbsp;°C and 8&nbsp;°C from factory to patient. In clinics without reliable power, the chain breaks at the last mile and doses are lost before they reach the people who need them most.</p>
           </div>
           <div class="card reveal d1">
-            <span class="icon-tile amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><span class="card-num">02</span>
+            <span class="card-num">02</span>
             <h3>Industrial Energy</h3>
             <p>Mines and smelters depend on an unreliable, carbon-intensive grid, and spend heavily on electricity just to cool deep workings, while large amounts of high-grade heat leave their stacks every day unused.</p>
           </div>
           <div class="card reveal d2">
-            <span class="icon-tile blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19.1 4.9a10 10 0 010 14.2M4.9 19.1a10 10 0 010-14.2"/></svg></span><span class="card-num">03</span>
+            <span class="card-num">03</span>
             <h3>Communications Barrier</h3>
             <p>Twisted-light (OAM) beams can carry many channels at once, but atmospheric turbulence scrambles them within about a kilometre. We call it the Wits Bottleneck, and it has kept the idea in the laboratory.</p>
           </div>
@@ -88,40 +88,40 @@
       </div>
     </section>
 
-    <section class="section section-white" aria-labelledby="innov-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="label reveal">Our Innovations</span>
-          <h2 id="innov-title" class="display reveal d1">Three Innovations.<br><span class="accent-amber">One Company.</span></h2>
-        </div>
-        <div class="grid-3">
-          <a class="card reveal" href="/innovations#thermoka">
-            <span class="pill">TIA Funded · Prototype</span>
-            <h3>Thermoka 2.2 Clinic Cooler</h3>
-            <p>A solar-thermal absorption refrigerator that keeps vaccines at 2–8&nbsp;°C in off-grid clinics, with no compressor.</p>
-            <span class="more">How It Works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="card blue reveal d1" href="/innovations#spectra-sync">
-            <span class="pill blue">Research · Simulation</span>
-            <h3>SPECTRA-SYNC</h3>
-            <p>A dual-domain RF/optical free-space communications architecture that handles turbulence in software, not mirrors.</p>
-            <span class="more">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="card amber reveal d2" href="/innovations#hybrid">
-            <span class="pill amber">Concept Stage</span>
-            <h3>Hybrid Energy Recovery System</h3>
-            <p>Industrial waste heat turned into electricity and cooling on site for mines and smelters, using Thermoka's absorption technology.</p>
-            <span class="more">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-        </div>
+    <section class="band band-thermoka" aria-labelledby="b1-title">
+      <canvas class="bg-flow" data-variant="band" aria-hidden="true"></canvas>
+      <div class="container band-inner">
+        <span class="band-k reveal">01 &middot; Prototype in build</span>
+        <h2 id="b1-title" class="band-title reveal d1">Thermoka 2.2</h2>
+        <p class="band-lead reveal d2">A vaccine refrigerator that runs on heat from the sun. Stored heat keeps it cold through the night, with no compressor and no battery bank.</p>
+        <a class="band-link reveal d3" href="/innovations#thermoka">How it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <section class="band band-spectra" aria-labelledby="b2-title">
+      <canvas class="bg-helix" data-variant="band" aria-hidden="true"></canvas>
+      <div class="container band-inner right">
+        <span class="band-k reveal">02 &middot; Simulation</span>
+        <h2 id="b2-title" class="band-title reveal d1">SPECTRA-SYNC</h2>
+        <p class="band-lead reveal d2">Twisted light carries many channels on one beam. SPECTRA-SYNC keeps those channels apart through turbulent air, correcting in software instead of with moving mirrors.</p>
+        <a class="band-link reveal d3" href="/innovations#spectra-sync">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <section class="band band-hybrid" aria-labelledby="b3-title">
+      <canvas class="bg-heat" aria-hidden="true"></canvas>
+      <div class="container band-inner">
+        <span class="band-k reveal">03 &middot; Concept</span>
+        <h2 id="b3-title" class="band-title reveal d1">Hybrid Energy Recovery</h2>
+        <p class="band-lead reveal d2">Heat that mines and smelters throw away, turned into electricity and cooling on the same site, with the same absorption technology at industrial scale.</p>
+        <a class="band-link reveal d3" href="/innovations#hybrid">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </section>
 
     <section class="cta-band" aria-labelledby="cta-title">
-      <canvas class="bg-helix" aria-hidden="true"></canvas>
       <div class="container">
         <span class="label on-dark reveal">Partner With Us</span>
-        <h2 id="cta-title" class="display reveal d1">The Technology Is Taking&nbsp;Shape.<br><span class="accent">Build It With Us.</span></h2>
+        <h2 id="cta-title" class="display reveal d1">Help us build<br><span class="accent">the first unit.</span></h2>
         <p class="reveal d2">We're looking for health programmes, engineers, research labs, industrial sites and investors to take these innovations from the page to the field.</p>
         <div class="btn-row reveal d3"><a class="btn btn-primary" href="/contact">Start a Conversation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
@@ -152,6 +152,6 @@
   </footer>
 
   <script src="assets/js/main.js?v=3"></script>
-  <script src="assets/js/anim.js?v=13" defer></script>
+  <script src="assets/js/anim.js?v=15" defer></script>
 </body>
 </html>
