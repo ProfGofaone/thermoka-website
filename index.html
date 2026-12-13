@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/arimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -59,9 +59,9 @@
             </div>
           </div>
         <div class="hero-visual">
-          <figure class="render-card tilt" data-depth="1">
-            <img src="assets/img/render-hero-1200.jpg" srcset="assets/img/render-hero-1200.jpg 1200w, assets/img/render-hero.jpg 2400w" sizes="(min-width: 960px) 40vw, 92vw" width="1200" height="675" alt="Concept render of the Thermoka 2.2 chest refrigerator in a rural clinic room" fetchpriority="high" decoding="async">
-            <figcaption>Thermoka 2.2 &middot; concept render</figcaption>
+          <figure class="hero-anim tilt" data-depth="0.5">
+            <canvas id="thermoka-loop" aria-hidden="true"></canvas>
+            <figcaption class="sr-only">Animated diagram of Thermoka 2.2: by day the sun heats the collector and charges the hot store; at night stored heat keeps the absorption cycle running, and the vaccine chamber stays between 2 and 8 degrees Celsius.</figcaption>
           </figure>
           <div class="clock-panel" aria-label="Live local time in Pampierstad, South Africa">
             <div class="clock-k"><span class="live-dot" aria-hidden="true"></span>Live · Pampierstad, Northern Cape</div>
@@ -132,6 +132,25 @@
       </div>
     </section>
 
+    <section id="spectra" class="spectra-band" aria-labelledby="spectra-title">
+      <div class="container">
+        <div class="spectra-head">
+          <div>
+            <span class="label on-dark reveal">SPECTRA-SYNC · Simulation Stage</span>
+            <h2 id="spectra-title" class="display reveal d1">Light That<br><span class="accent">Holds Its Shape.</span></h2>
+          </div>
+          <div class="reveal d2">
+            <p>A twisted beam of light can carry several channels at once. Moving air scrambles those twists within about a kilometre. SPECTRA-SYNC pairs the optical link with a radio link and corrects the beam in software, without moving mirrors.</p>
+            <a class="btn btn-ghost" href="/innovations#spectra-sync">Read more</a>
+          </div>
+        </div>
+        <figure class="spectra-stage">
+          <canvas class="spectra-anim" aria-hidden="true"></canvas>
+          <figcaption>Illustration of the idea, not simulation output. Technical details follow publication.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="section section-white" aria-labelledby="innov-title">
       <div class="container">
         <div class="section-head">
@@ -197,6 +216,7 @@
   <script src="assets/js/main.js?v=6"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="assets/js/motion.js?v=6" defer></script>
+  <script src="assets/js/motion.js?v=7" defer></script>
+  <script src="assets/js/anim.js?v=10" defer></script>
 </body>
 </html>

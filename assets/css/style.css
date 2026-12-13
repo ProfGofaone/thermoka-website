@@ -891,3 +891,35 @@ body { background-image: none; background-color: var(--bg); }
 .hero-home h1 { font-size: clamp(3rem, 5.4vw, 5.8rem); line-height: .98; margin: 1.2rem 0 1.6rem; max-width: 9.5em; }
 .hero-home .hero-lead { max-width: 34rem; }
 @media (max-width: 960px) { .hero-home .hero-grid { grid-template-columns: 1fr; } .hero-home h1 { font-size: clamp(2.6rem, 11vw, 4.2rem); } }
+
+/* ==========================================================
+   Coded animations: Thermoka thermal loop + SPECTRA-SYNC beam
+   ========================================================== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero-anim {
+  position: relative; z-index: 1; margin: 0; border-radius: 28px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  background: radial-gradient(120% 90% at 20% 0%, rgba(242,169,59,.08), transparent 55%), linear-gradient(160deg, rgba(8,26,17,.85), rgba(10,34,22,.6));
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.6);
+}
+.hero-anim canvas { display: block; width: 100%; height: auto; aspect-ratio: 640 / 540; }
+.hero-visual .clock-panel { margin-top: -70px; }
+
+.spectra-band { position: relative; background: #06120c; color: #fff; padding: clamp(80px, 10vw, 140px) 0 clamp(60px, 8vw, 110px); overflow: hidden; }
+.spectra-band::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 70% 60%, rgba(46,213,115,.10), transparent 70%); pointer-events: none; }
+.spectra-band .container { position: relative; }
+.spectra-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: end; }
+.spectra-head h2 { color: #fff; margin-top: 1.2rem; }
+.spectra-head p { color: rgba(255,255,255,.75); font-size: 1.08rem; margin: 0 0 1.6rem; max-width: 36rem; }
+.spectra-band .btn-ghost { color: #fff; border-color: rgba(255,255,255,.5); }
+.spectra-stage { margin: clamp(36px, 5vw, 64px) 0 0; }
+.spectra-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 420; }
+.spectra-stage figcaption { font-size: .82rem; color: rgba(255,255,255,.45); margin-top: 12px; }
+.spectra-stage.in-article { grid-column: 1 / -1; background: #06120c; border-radius: 20px; padding: clamp(14px, 2.5vw, 28px); margin-top: 10px; }
+@media (max-width: 960px) { .spectra-head { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .spectra-stage canvas { aspect-ratio: 640 / 400; } }
+.spectra-head h2 .accent { color: var(--green-bright); }
+.hero-visual .clock-panel { margin: -44px 0 0 -48px; width: min(70%, 380px); }
+.hero-visual .clock-big { font-size: clamp(3.6rem, 5vw, 5rem); }
+@media (max-width: 960px) { .hero-visual .clock-panel { margin: -36px 0 0 12px; width: min(78%, 360px); } }
+@media (max-width: 700px) { .spectra-stage canvas { aspect-ratio: 480 / 380; } }
